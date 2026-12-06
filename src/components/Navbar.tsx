@@ -21,7 +21,7 @@ export function Navbar() {
     <header className="relative z-40 w-full">
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-12 lg:py-7"
+        className="nav-bar flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-12 lg:py-7"
       >
         {/* Left: Brand Wordmark */}
         <a
@@ -32,7 +32,7 @@ export function Navbar() {
         </a>
 
         {/* Centre: Navigation Links (Desktop & Tablet) */}
-        <ul className="hidden items-center gap-7 md:flex lg:gap-11">
+        <ul className="nav-desktop-links hidden items-center gap-7 md:flex lg:gap-11">
           {navigation.centerLinks.map((link) => (
             <li key={link.label}>
               <a
@@ -46,7 +46,7 @@ export function Navbar() {
         </ul>
 
         {/* Right: Contact Link (Desktop & Tablet) */}
-        <div className="hidden md:block">
+        <div className="nav-desktop-contact hidden md:block">
           <a
             href={navigation.rightLink.href}
             className="text-[11px] font-medium tracking-[0.24em] text-cream/95 uppercase transition-colors duration-300 hover:text-sandstone focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream sm:text-xs"
@@ -62,7 +62,7 @@ export function Navbar() {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="text-xs font-medium tracking-[0.22em] text-cream uppercase transition-opacity duration-200 hover:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream md:hidden"
+          className="nav-mobile-trigger text-xs font-medium tracking-[0.22em] text-cream uppercase transition-opacity duration-200 hover:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-cream md:hidden"
         >
           {mobileMenuOpen ? 'CLOSE' : 'MENU'}
         </button>
@@ -72,7 +72,7 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="absolute inset-x-0 top-full z-50 border-t border-sandstone/20 bg-espresso/98 px-6 py-7 backdrop-blur-sm md:hidden"
+          className="nav-mobile-drawer absolute inset-x-0 top-full z-50 border-t border-sandstone/20 bg-espresso/98 px-6 py-7 backdrop-blur-sm md:hidden"
         >
           <ul className="flex flex-col gap-5">
             {allLinks.map((link) => (
